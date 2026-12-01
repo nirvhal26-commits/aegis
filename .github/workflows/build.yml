@@ -14,7 +14,11 @@ jobs:
       - name: Add native plugin and permissions
         run: |
           cp android-native/*.java android/app/src/main/java/com/shiryx/aegis/
-          sed -i 's#<application#<uses-permission android:name="android.permission.CALL_PHONE"/>\n    <uses-permission android:name="android.permission.SEND_SMS"/>\n    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>\n    <uses-permission android:name="android.permission.VIBRATE"/>\n    <uses-permission android:name="android.permission.WAKE_LOCK"/>\n    <application#' android/app/src/main/AndroidManifest.xml
+          M=android/app/src/main/AndroidManifest.xml
+          sed -i 's#<application#<uses-permission android:name="android.permission.CALL_PHONE"/>\n    <uses-permission android:name="android.permission.SEND_SMS"/>\n    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>\n    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>\n    <uses-permission android:name="android.permission.VIBRATE"/>\n    <uses-permission android:name="android.permission.WAKE_LOCK"/>\n    <application#' $M
+          echo "---- MANIFEST ----"; cat $M
+          grep -q CALL_PHONE $M && grep -q ACCESS_COARSE_LOCATION $M
+          ls android/app/src/main/java/com/shiryx/aegis/
       - name: Set launcher icon (AEGIS logo)
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick
@@ -28,7 +32,7 @@ jobs:
             cp $R/mipmap-$D/ic_launcher.png $R/mipmap-$D/ic_launcher_foreground.png
           done
       - run: npx cap sync android
-      - run: cd android && chmod +x gradlew && ./gradlew assembleDebug
+      - run: cd android && chmod +x gradlew && ./gradlew assembleDebug --no-daemon
       - uses: actions/upload-artifact@v4
         with:
           name: AEGIS-apk
