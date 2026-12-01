@@ -1,0 +1,153 @@
+<!DOCTYPE html><html lang="mr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0A0F19"><link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="AEGIS">
+<title>AEGIS Safety</title>
+<style>
+:root{--bg:#0A0F19;--card:#151c2b;--c:#00e5ff;--r:#e53935;--t:#eef2f7;--m:#8a94a6;--ok:#2ecc71}
+*{box-sizing:border-box;margin:0;font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif}
+body{background:var(--bg);color:var(--t);min-height:100vh;padding:max(16px,env(safe-area-inset-top)) 16px max(24px,env(safe-area-inset-bottom))}
+main{max-width:460px;margin:0 auto}h1{font-size:22px;margin:8px 0 4px}h2{font-size:16px;margin:18px 0 8px}
+p,.m{color:var(--m);font-size:14px}
+.card{background:var(--card);border-radius:14px;padding:14px;margin:12px 0}
+label{display:block;font-size:13px;color:var(--m);margin:10px 0 4px}
+input,select{width:100%;padding:13px;border-radius:10px;border:1px solid #2a3448;background:#0e1420;color:var(--t);font-size:16px}
+button{width:100%;padding:14px;border:0;border-radius:12px;font-size:16px;font-weight:600;background:var(--c);color:#00222a;margin-top:10px}
+button.g{background:#22304a;color:var(--t)}button.w{background:#25D366;color:#04210f}
+#sos{background:var(--r);color:#fff;font-size:24px;height:132px;border-radius:66px;box-shadow:0 0 0 8px #e5393530,0 0 0 18px #e5393514}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.st{display:flex;align-items:center;gap:10px}.dot{width:12px;height:12px;border-radius:50%;background:#555}.on .dot{background:var(--ok);box-shadow:0 0 10px var(--ok)}
+.h{font-size:13px;padding:7px 0;border-bottom:1px solid #222c40;color:var(--m)}
+#al{position:fixed;inset:0;background:#b71c1c;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;z-index:9;animation:b .8s infinite alternate}
+@keyframes b{to{background:#7f0000}}#cd{font-size:96px;font-weight:800}
+#al button{background:#fff;color:#7f0000;max-width:360px}[hidden]{display:none!important}
+#lk,#fc{position:fixed;inset:0;z-index:10;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
+#fc{background:#111;justify-content:space-between;padding:90px 24px 70px;z-index:11}#al{z-index:12}#ob{position:fixed;inset:0;z-index:13;background:radial-gradient(circle at 50% 30%,#10304a,#0A0F19 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}#ob button{max-width:340px}.lg{width:56px;height:56px;border-radius:14px;display:block}
+#sos{position:relative;overflow:hidden;user-select:none;touch-action:manipulation}#sf{position:absolute;left:0;bottom:0;height:100%;width:0;background:#ffffff40}
+@media(prefers-reduced-motion:reduce){#al{animation:none}}
+#lo{position:fixed;inset:0;z-index:14;background:#fff;display:flex;align-items:flex-end;padding:24px;animation:st .5s steps(1) infinite}@keyframes st{50%{background:#000}}#lo button{background:var(--r);color:#fff}#mcv{position:fixed;inset:0;z-index:15;background:var(--bg);padding:max(24px,env(safe-area-inset-top)) 20px;overflow:auto}.cl{display:block;background:var(--ok);color:#042;padding:16px;border-radius:12px;margin:10px 0;text-align:center;font-weight:700;font-size:20px;text-decoration:none}@media(prefers-reduced-motion:reduce){#lo{animation:none}}
+body{background:radial-gradient(circle at 12% 0,#0f3a5c 0,transparent 45%),radial-gradient(circle at 100% 35%,#3a0f2e77 0,transparent 42%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='52'%3E%3Cpath d='M30 2l26 15v18L30 50 4 35V17z' fill='none' stroke='%23fff' stroke-opacity='.05'/%3E%3C/svg%3E"),#0A0F19;background-attachment:fixed}
+.card{background:linear-gradient(145deg,#1a2438dd,#111a2add);border:1px solid #ffffff14;box-shadow:0 8px 24px #0006}
+button{border-radius:14px;transition:transform .1s}button:active{transform:scale(.97)}
+#sos{background:radial-gradient(circle at 50% 28%,#ff6a5e,#c62828);animation:pl 2s infinite}
+@keyframes pl{0%,100%{box-shadow:0 0 0 6px #e5393540,0 0 0 16px #e5393518}50%{box-shadow:0 0 0 12px #e5393530,0 0 0 26px #e5393510}}
+#dash h1,#form h1{background:linear-gradient(90deg,#fff,#00e5ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lg{box-shadow:0 0 24px #00e5ff40}.on b{color:var(--ok)}
+@media(prefers-reduced-motion:reduce){#sos{animation:none}}
+
+.orb{position:fixed;width:300px;height:300px;border-radius:50%;filter:blur(70px);opacity:.3;z-index:-1;pointer-events:none;animation:dr 14s ease-in-out infinite alternate}.o1{background:var(--c);top:-90px;left:-100px}.o2{background:#ff4d6d;bottom:-110px;right:-110px;animation-delay:-6s}@keyframes dr{to{transform:translate(60px,80px) scale(1.2)}}
+@keyframes up{from{opacity:0;transform:translateY(18px)}}
+#dash>*{animation:up .55s cubic-bezier(.2,.8,.2,1) both}
+.lg{animation:fl 4s ease-in-out infinite}@keyframes fl{50%{transform:translateY(-6px)}}
+#dash h1,#form h1{background:linear-gradient(90deg,#fff,var(--c));-webkit-background-clip:text;background-clip:text;color:transparent}
+.dot{width:14px;height:14px}.on .dot{animation:rd 1.6s infinite}@keyframes rd{0%{box-shadow:0 0 0 0 #2ecc7199}100%{box-shadow:0 0 0 18px #2ecc7100}}
+button{position:relative;overflow:hidden}
+#arm::after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,#fff7 50%,transparent 70%);transform:translateX(-100%);animation:sh 3.5s infinite}@keyframes sh{60%,100%{transform:translateX(100%)}}
+#sos{animation:pl2 1.8s infinite}@keyframes pl2{0%,100%{transform:scale(1);box-shadow:0 0 0 6px #e5393540,0 0 0 16px #e5393518}50%{transform:scale(1.03);box-shadow:0 0 0 12px #e5393530,0 0 0 26px #e5393510}}
+#cd{animation:tk 1s infinite}@keyframes tk{50%{transform:scale(1.14)}}#oe{animation:bn 1.6s ease-in-out infinite}@keyframes bn{50%{transform:translateY(-12px) scale(1.06)}}
+.sw{display:flex;gap:10px;margin:10px 0}.sw button{width:30px;height:30px;padding:0;margin:0;border-radius:50%;border:2px solid #fff4}
+.bar{height:8px;border-radius:8px;background:#ffffff1a;margin:8px 0;overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--c),var(--ok));border-radius:8px;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.card{transition:transform .2s}.card:hover{transform:translateY(-2px)}.tip{border-left:3px solid var(--c)}
+@media(prefers-reduced-motion:reduce){#dash>*,.orb,.lg,#cd,#oe,#arm::after,.on .dot{animation:none!important}}
+</style></head><body><i class="orb o1"></i><i class="orb o2"></i><main>
+<section id="form" hidden><img class="lg" src="icon-192.png" alt="AEGIS"><h1 id="ft">AEGIS मध्ये नोंदणी करा</h1><p>माहिती फक्त तुमच्या फोनमध्ये साठवली जाते.</p>
+<label>पूर्ण नाव</label><input id="n"><label>तुमचा मोबाईल नंबर</label><input id="p" type="tel" maxlength="10" inputmode="numeric">
+<label>इमर्जन्सी संपर्क १</label><input id="c1" type="tel" maxlength="10" inputmode="numeric">
+<label>इमर्जन्सी संपर्क २ (ऐच्छिक)</label><input id="c2" type="tel" maxlength="10" inputmode="numeric">
+<label>रक्तगट</label><select id="bg"><option value="">—</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select><label>वैद्यकीय माहिती (अॅलर्जी, आजार, औषधे)</label><input id="md" maxlength="120"><label>App PIN (४ अंक, रिकामा = लॉक नाही)</label><input id="pin" type="password" inputmode="numeric" maxlength="4"><label>Battery कमी झाल्यावर विचारा</label><select id="lb"><option value="1">चालू</option><option value="0">बंद</option></select><label>पडल्यानंतर अलर्टपूर्वी वेळ</label><select id="sec"><option value="10">10 सेकंद</option><option value="15">15 सेकंद</option><option value="45">45 सेकंद</option><option value="60">60 सेकंद</option></select>
+<label>सेन्सिटिव्हिटी</label><select id="th"><option value="20">जास्त</option><option value="25">मध्यम</option><option value="32">कमी</option></select>
+<label>सराव मोड (चालू असताना 108 ला खरा call जात नाही)</label><select id="dm"><option value="0">बंद</option><option value="1">चालू</option></select><button id="save">सेव्ह करा</button><button class="g" id="cancel" hidden>मागे</button></section>
+<section id="dash" hidden><img class="lg" src="icon-192.png" alt="AEGIS"><h1 id="hi"></h1><p id="ph"></p><p id="mi"></p><div class="sw" id="sw"></div><div class="card" id="sc"></div><div class="card tip" id="tip"></div>
+<div class="card"><div class="st" id="stt"><span class="dot"></span><b id="sx">Fall detection बंद आहे</b></div>
+<button id="arm">Fall detection सुरू करा</button><p style="margin-top:8px">सुरू असताना स्क्रीन चालू आणि अॅप उघडे ठेवा.</p></div>
+<button id="sos"><i id="sf"></i>SOS · 108<br><small style="font-size:12px;font-weight:400">२ सेकंद दाबून ठेवा</small></button>
+<div class="row"><button class="g" id="sms">📩 SMS + Location</button><button class="w" id="wa">💬 WhatsApp</button></div>
+<div class="row"><button class="g" id="k1">📞 संपर्क १ ला call</button><button class="g" id="test">🧪 Test fall</button></div><div class="row"><button class="g" id="fk">📱 Fake call</button><button class="g" id="tm">Safety timer</button></div><div class="row"><button class="g" id="mc">🩺 मेडिकल कार्ड</button><button class="g" id="lal">🔊 Loud alarm</button></div><button class="g" id="ins" hidden>होम स्क्रीनवर install करा</button>
+<h2>☎️ आणीबाणी क्रमांक</h2><div class="card" id="en"></div><h2>🕘 अलर्ट इतिहास</h2><div class="card" id="hist"></div>
+<div class="row"><button class="g" id="edit">👤 प्रोफाइल</button><button class="g" id="out">Logout</button></div><div class="row"><button class="g" id="shr">🔗 App share करा</button><button class="g" id="hlp">मदत / Privacy</button></div><p style="text-align:center;margin-top:16px;font-size:12px">AEGIS v1.2 · काळजी घ्या, सुरक्षित रहा 💙</p></section>
+<div id="ob" hidden><div style="font-size:64px" id="oe"></div><h1 id="ot"></h1><p id="op" style="max-width:340px;margin:10px 0 18px"></p><button class="g" id="ob2" hidden>परवानगी द्या</button><button id="on">पुढे</button></div><div id="lk" hidden><h1>AEGIS लॉक</h1><p>PIN टाका</p><input id="lp" type="password" inputmode="numeric" maxlength="4" style="max-width:200px;text-align:center;margin-top:14px"><p id="le" style="color:#ff6b6b"></p><button class="g" id="lkm" style="max-width:260px">आणीबाणी माहिती (PIN शिवाय)</button></div><div id="fc" hidden><div><h1 id="fn"></h1><p>incoming call…</p></div><div class="row" style="width:100%;max-width:320px"><button id="fd" style="background:var(--r);color:#fff">नकार</button><button id="fa" style="background:var(--ok);color:#042">उचला</button></div></div><div id="lo" hidden><button id="lo2">थांबवा</button></div><div id="mcv" hidden><h1 id="mcn"></h1><p id="mcb" style="font-size:20px;color:#fff;margin:8px 0 16px"></p><div id="mcl"></div><button class="g" id="mcx">बंद करा</button></div><div id="al" hidden><h1>पडल्याचे आढळले!</h1><div id="cd">30</div><p style="color:#fff">ठीक असाल तर खालील बटण दाबा, नाहीतर संपर्कांना मदतीचा संदेश जाईल.</p>
+<button id="safe">मी सुरक्षित आहे</button><button id="c108">108 ला call करा</button></div></main>
+<script>
+const $=i=>document.getElementById(i),LS=localStorage,g=(k,d)=>{try{return JSON.parse(LS.getItem(k))??d}catch{return d}},s=(k,v)=>LS.setItem(k,JSON.stringify(v));
+let U=g('u',null),S=g('s',{sec:10,th:25}),H=g('h',[]),armed=0,busy=0,wl=null,ac=null,o=null,sT=null,cT=null,free=0,chk=0,mv=0;
+const ok=n=>/^[6-9]\d{9}$/.test(n),show=x=>{$('form').hidden=x!='form';$('dash').hidden=x!='dash'};
+function fill(){$('n').value=U?.name||'';$('p').value=U?.phone||'';$('c1').value=U?.c1||'';$('c2').value=U?.c2||'';$('sec').value=[10,15,45,60].includes(S.sec)?S.sec:10;$('th').value=S.th;$('bg').value=U?.bg||'';$('md').value=U?.md||'';$('pin').value=S.pin?'••••':'';$('lb').value=S.lb??1;$('dm').value=S.demo||0}
+function home(){$('hi').textContent=gr()+', '+U.name;[...$('dash').children].forEach((e,i)=>e.style.animationDelay=i*55+'ms');$('mi').textContent=[U.bg&&'रक्तगट '+U.bg,U.md].filter(Boolean).join(' · ');$('ph').textContent='+91 '+U.phone;hist();upd();show('dash')}
+function hist(){$('hist').innerHTML=H.length?H.map(x=>`<div class="h">${new Date(x.t).toLocaleString('en-IN')} · ${x.y}</div>`).join(''):'<p>अजून कोणताही अलर्ट नाही.</p>'}
+function log(y){H.unshift({t:Date.now(),y});H=H.slice(0,20);s('h',H);hist()}
+function upd(){sc();$('stt').className='st'+(armed?' on':'');$('sx').textContent=armed?'Fall detection सुरू आहे':'Fall detection बंद आहे';$('arm').textContent=armed?'बंद करा':'Fall detection सुरू करा'}
+const hx=async v=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('aegis:'+v)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+$('save').onclick=async()=>{const n=$('n').value.trim(),p=$('p').value.trim(),a=$('c1').value.trim(),b=$('c2').value.trim();
+ if(!n||!ok(p)||!ok(a)||(b&&!ok(b)))return alert('नाव आणि वैध १०-अंकी नंबर टाका.');
+ const pn=$('pin').value.trim();if(pn&&pn!='••••'&&!/^\d{4}$/.test(pn))return alert('PIN ४ अंकी असावा.');U={name:n,phone:p,c1:a,c2:b,bg:$('bg').value,md:$('md').value.trim()};S={sec:+$('sec').value,th:+$('th').value,pin:pn=='••••'?S.pin:pn?await hx(pn):'',lb:+$('lb').value,demo:+$('dm').value};s('u',U);s('s',S);home()};
+$('edit').onclick=()=>{fill();$('ft').textContent='प्रोफाइल बदला';$('cancel').hidden=0;show('form')};
+$('cancel').onclick=home;
+$('out').onclick=()=>{if(confirm('Logout केल्यास फोनमधील सर्व माहिती पुसली जाईल. पुढे जायचे?')){disarm();LS.clear();U=null;H=[];S={sec:10,th:25};fill();$('cancel').hidden=1;show('form')}};
+const A=()=>ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+function siren(on){clearInterval(sT);if(o){try{o.stop()}catch{}o=null}if(!on){navigator.vibrate&&navigator.vibrate(0);return}
+ A().resume();o=ac.createOscillator();o.type='square';const v=ac.createGain();v.gain.value=.6;o.connect(v);v.connect(ac.destination);o.start();let f=0;
+ sT=setInterval(()=>{o.frequency.value=f++%2?600:1000;navigator.vibrate&&navigator.vibrate(300)},400)}
+const loc=()=>new Promise(r=>navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>r('https://maps.google.com/?q='+p.coords.latitude+','+p.coords.longitude),()=>r(''),{timeout:8000,enableHighAccuracy:true}):r(''));
+const N=window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()?Capacitor.registerPlugin('AegisNative'):null;
+function tz(x){const d=document.createElement('div');d.textContent=x;d.style.cssText='position:fixed;bottom:24px;left:16px;right:16px;background:#2ecc71;color:#042;padding:14px;border-radius:12px;text-align:center;z-index:99;font-weight:700;animation:up .4s both';document.body.appendChild(d);setTimeout(()=>d.remove(),3500)}
+async function dial(n){if(n=='108'&&S.demo){log('सराव: 108 call');return tz('सराव मोड: 108 ला call गेला नाही')}if(N){try{await N.call({number:n});return}catch{}}location.href='tel:'+n}
+const nums=()=>[U.c1,U.c2].filter(Boolean);
+async function msg(auto){const l=await loc();return '🚨 '+U.name+' ला मदतीची गरज आहे'+(auto?(why?' (Safety timer संपला, प्रतिसाद नाही)':' (पडल्याचे आढळले)'):'')+'! '+(U.bg?'रक्तगट: '+U.bg+'. ':'')+(U.md?U.md+'. ':'')+(l?'Location: '+l:'Location मिळाले नाही.')}
+async function help(auto,x){log(auto?'Alert SMS':'SMS पाठवला');const b=x||await msg(auto);if(N){try{await N.sms({numbers:nums(),body:b});return tz('SMS पाठवला ✓')}catch{}}location.href='sms:'+nums().join(',')+'?body='+encodeURIComponent(b)}
+$('sms').onclick=()=>help(0);
+$('wa').onclick=async()=>{log('WhatsApp');open('https://wa.me/91'+U.c1+'?text='+encodeURIComponent(await msg(0)),'_blank')};
+$('c108').onclick=()=>{stopAl();dial('108')};
+$('k1').onclick=()=>location.href='tel:'+U.c1;
+async function arm(){if(typeof DeviceMotionEvent=='undefined')return alert('हा फोन motion sensor ला support करत नाही.');
+ if(DeviceMotionEvent.requestPermission&&await DeviceMotionEvent.requestPermission()!='granted')return;
+ A().resume();addEventListener('devicemotion',mot);gotMot=0;setTimeout(()=>{if(armed&&!gotMot){alert('Sensor चा डेटा मिळत नाही. फोन/Browser सेटिंग्जमध्ये Motion sensors allow करा.');disarm()}},3000);armed=1;try{wl=await navigator.wakeLock.request('screen')}catch{}upd()}
+function disarm(){removeEventListener('devicemotion',mot);armed=0;try{wl&&wl.release()}catch{}wl=null;upd()}
+$('arm').onclick=()=>armed?disarm():arm();
+document.addEventListener('visibilitychange',async()=>{if(armed&&!document.hidden){try{wl=await navigator.wakeLock.request('screen')}catch{}}});
+var gotMot=0;var sn=0;function mot(e){gotMot=1;if(busy)return;const a=e.accelerationIncludingGravity;if(!a)return;const m=Math.hypot(a.x||0,a.y||0,a.z||0),n=Date.now();
+ if(chk){sn++;if(Math.abs(m-9.81)>2.5)mv++;return}
+ if(m<3)free=n;
+ if((m>S.th&&n-free<1000)||m>S.th*1.8){chk=1;mv=0;sn=0;setTimeout(()=>{chk=0;if(sn<5||mv/sn<.2)alarm()},3000)}}
+function alarm(x){if(busy)return;busy=1;why=x?1:0;let t=S.sec;document.querySelector('#al h1').textContent=x?'Safety timer संपला!':'पडल्याचे आढळले!';$('cd').textContent=t;$('al').hidden=0;siren(1);log(x?'Safety timer':'Fall detected');
+ cT=setInterval(()=>{$('cd').textContent=--t;if(t<=0){stopAl();help(1).then(()=>{if(N)dial('108')})}},1000)}
+function stopAl(){clearInterval(cT);siren(0);$('al').hidden=1;busy=0}
+$('safe').onclick=()=>{stopAl();log('सुरक्षित असल्याचे सांगितले')};
+$('test').onclick=()=>{A().resume();alarm()};
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));
+let why=0,hT=null,fT=null,rT=null,tt=null,hid=0,dp=null;const sf=$('sf'),sb=$('sos');
+function hs(){sf.style.transition='width 2s linear';sf.style.width='100%';hT=setTimeout(()=>{hr();log('SOS 108');dial('108')},2000)}
+function hr(){clearTimeout(hT);sf.style.transition='none';sf.style.width='0'}
+sb.onpointerdown=hs;sb.onpointerup=sb.onpointerleave=sb.onpointercancel=hr;sb.oncontextmenu=e=>e.preventDefault();
+function lockchk(){if(S.pin&&U){$('lk').hidden=0;$('lp').value='';$('le').textContent=''}}
+$('lp').oninput=async()=>{const v=$('lp').value;if(v.length==4){if(v==S.pin||await hx(v)==S.pin)$('lk').hidden=1;else{$('le').textContent='चुकीचा PIN';$('lp').value=''}}};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)hid=Date.now();else if(hid&&Date.now()-hid>60000&&!busy)lockchk()});
+function ring(on){clearInterval(rT);if(!on){navigator.vibrate&&navigator.vibrate(0);return}const b=()=>{navigator.vibrate&&navigator.vibrate([600,400]);try{A().resume();const q=ac.createOscillator(),v=ac.createGain();v.gain.value=.3;q.frequency.value=440;q.connect(v);v.connect(ac.destination);q.start();q.stop(ac.currentTime+.5)}catch{}};b();rT=setInterval(b,1500)}
+$('fk').onclick=()=>{A().resume();const nm=prompt('Fake call कोणाच्या नावाने येईल? (५ सेकंदांनी)','आई');if(nm===null)return;fT=setTimeout(()=>{$('fn').textContent=nm||'आई';$('fc').hidden=0;ring(1)},5000)};
+$('fd').onclick=$('fa').onclick=()=>{ring(0);$('fc').hidden=1};
+function tmu(){$('tm').textContent=tt?'Safety timer रद्द करा':'Safety timer'}
+$('tm').onclick=()=>{if(tt){clearTimeout(tt);tt=null;log('Timer रद्द');return tmu()}const m=+prompt('किती मिनिटांत सुरक्षित पोहोचाल/परत याल?','30');if(!m||m<1)return;A().resume();navigator.wakeLock&&navigator.wakeLock.request('screen').then(w=>wl=w).catch(()=>{});tt=setTimeout(()=>{tt=null;tmu();alarm(1)},m*60000);log('Timer '+m+' मिनिटे');tmu()};
+navigator.getBattery&&navigator.getBattery().then(b=>{let w=0;b.onlevelchange=()=>{const pc=Math.round(b.level*100);if(S.lb!==0&&U&&!b.charging&&b.level<=.15&&!w){w=1;log('Battery '+pc+'%');if(confirm('Battery '+pc+'% उरली आहे. संपर्कांना कळवायचे?'))help(0,'🔋 '+U.name+' चा फोन '+pc+'% वर आहे, लवकरच बंद होऊ शकतो.')}if(b.level>.2)w=0}});
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;$('ins').hidden=0});$('ins').onclick=async()=>{dp.prompt();await dp.userChoice;$('ins').hidden=1};
+const OB=[['🛡️','AEGIS मध्ये स्वागत','पडल्यावर आपोआप अलर्ट, एका दाबात SOS आणि तुमच्या माणसांना location सह संदेश.'],['📍','परवानग्या','अचूक मदतीसाठी motion sensor आणि location ची परवानगी द्या.'],['⚠️','महत्त्वाची सूचना','AEGIS हे सहाय्यक साधन आहे, 108 / पोलिस सेवेची जागा घेत नाही. Fall detection अॅप उघडे आणि स्क्रीन चालू असतानाच चालते. SMS पाठवण्यासाठी तुम्हाला Send दाबावे लागते.']];let oi=0;
+function obs(){const x=OB[oi];$('oe').textContent=x[0];$('ot').textContent=x[1];$('op').textContent=x[2];$('ob2').hidden=oi!=1;$('on').textContent=oi==2?'समजले, सुरू करा':'पुढे'}
+$('on').onclick=()=>{if(oi==2){s('ob',1);$('ob').hidden=1;return}oi++;obs()};
+$('ob2').onclick=async()=>{try{N&&await N.requestPermissions()}catch{}try{DeviceMotionEvent.requestPermission&&await DeviceMotionEvent.requestPermission()}catch{}navigator.geolocation&&navigator.geolocation.getCurrentPosition(()=>{},()=>{});$('ob2').textContent='✓ झाले'};
+$('shr').onclick=()=>navigator.share?navigator.share({title:'AEGIS Safety',text:'AEGIS Safety app',url:location.origin}):prompt('हा link कॉपी करा',location.origin);
+$('hlp').onclick=()=>location.href='privacy.html';
+if(N)$('shr').hidden=1;if(!g('ob')){$('ob').hidden=0;obs()}
+const gr=()=>{const h=new Date().getHours();return h<5?'🌙 शुभ रात्री':h<12?'🌅 शुभ प्रभात':h<17?'☀️ शुभ दुपार':h<21?'🌇 शुभ संध्याकाळ':'🌙 शुभ रात्री'};
+if(![10,15,45,60].includes(S.sec)){S.sec=10;s('s',S)}
+function sc(){if(!U)return;const it=[[U.c1,'संपर्क १'],[U.c2,'संपर्क २'],[U.bg,'रक्तगट'],[U.md,'वैद्यकीय माहिती'],[S.pin,'PIN'],[armed,'Fall detection सुरू करा']],d=it.filter(x=>x[0]).length,m=it.filter(x=>!x[0]).map(x=>x[1]).join(' · ');
+$('sc').innerHTML=`<b>🛡️ सुरक्षा तयारी ${d}/6</b><div class="bar"><i></i></div><p>${m?'बाकी: '+m:'सगळं तयार आहे! 🎉'}</p>`;requestAnimationFrame(()=>requestAnimationFrame(()=>{const i=$('sc').querySelector('i');if(i)i.style.width=d/6*100+'%'}))}
+const TIPS=['Fall detection सुरू असताना अॅप उघडे आणि स्क्रीन चालू ठेवा.','फोन नेहमी चार्ज ठेवा. बॅटरी २०% च्या खाली गेली तर लगेच चार्ज करा.','महिन्यातून एकदा Test fall करून सगळं नीट चालतंय का बघा.','मेडिकल कार्डमध्ये अॅलर्जी आणि औषधे नक्की भरा.','तुमच्या संपर्कांना सांगा की त्यांना AEGIS चा अलर्ट SMS येऊ शकतो.','सराव मोड चालू असताना 108 ला खरा call जात नाही. रोजच्या वापरासाठी तो बंद ठेवा.'];
+$('tip').innerHTML='<b>💡 आजची टिप</b><p style="margin-top:6px">'+TIPS[Math.floor(Date.now()/864e5)%TIPS.length]+'</p>';
+function setAc(c){document.documentElement.style.setProperty('--c',c);s('ac',c)}
+['#00e5ff','#2ecc71','#b388ff','#ffb74d'].forEach(c=>{const b=document.createElement('button');b.style.background=c;b.setAttribute('aria-label','रंग निवडा');b.onclick=()=>setAc(c);$('sw').appendChild(b)});
+{const c=g('ac',null);c&&setAc(c)}
+$('safe').addEventListener('click',()=>tz('बरं वाटलं! तुम्ही सुरक्षित आहात 😊'));
+const EN=[['112','सर्व आणीबाणी'],['100','पोलिस'],['101','अग्निशमन'],['102','रुग्णवाहिका'],['108','आपत्कालीन रुग्णवाहिका'],['1091','महिला हेल्पलाइन'],['1098','चाइल्डलाइन'],['14567','ज्येष्ठ नागरिक हेल्पलाइन'],['1033','महामार्ग मदत']];
+$('en').innerHTML=EN.map(([n,x])=>`<a class="h" style="display:flex;justify-content:space-between;color:var(--t);text-decoration:none" href="tel:${n}"><span>${x}</span><b style="color:var(--c)">${n}</b></a>`).join('');
+$('lal').onclick=()=>{siren(1);$('lo').hidden=0;log('Loud alarm')};$('lo2').onclick=()=>{siren(0);$('lo').hidden=1};
+function mcard(){if(!U)return;$('mcn').textContent=U.name;$('mcb').textContent=[U.bg&&'रक्तगट: '+U.bg,U.md].filter(Boolean).join(' · ');$('mcl').innerHTML=nums().map(n=>`<a class="cl" href="tel:${n}">📞 ${n}</a>`).join('');$('mcv').hidden=0}
+$('mc').onclick=$('lkm').onclick=mcard;$('mcx').onclick=()=>$('mcv').hidden=1;
+fill();U?home():show('form');lockchk();
+</script></body></html>
