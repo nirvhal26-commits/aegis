@@ -2,6 +2,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0A0F19"><link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="AEGIS">
 <title>AEGIS Safety</title>
+<script>
+(function(){function box(t){try{var d=document.getElementById('__err');if(!d){d=document.createElement('pre');d.id='__err';d.style.cssText='position:fixed;left:0;right:0;top:0;z-index:99999;margin:0;padding:10px;background:#b71c1c;color:#fff;font:12px/1.4 monospace;white-space:pre-wrap;max-height:50vh;overflow:auto';(document.body||document.documentElement).appendChild(d)}d.textContent+=t+'\n'}catch(e){}}
+window.addEventListener('error',function(e){box('ERROR: '+e.message+' ('+(e.filename||'').split('/').pop()+':'+e.lineno+')')});
+window.addEventListener('unhandledrejection',function(e){box('PROMISE: '+(e.reason&&e.reason.message||e.reason))});
+setTimeout(function(){if(!window.__ok)box('AEGIS start jhala nahi (script chalu nahi). Phone chya "Android System WebView" ani "Chrome" Play Store madhun update kara.')},4000)})();
+</script>
+
 <style>
 :root{--bg:#0A0F19;--card:#151c2b;--c:#00e5ff;--r:#e53935;--t:#eef2f7;--m:#8a94a6;--ok:#2ecc71}
 *{box-sizing:border-box;margin:0;font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif}
@@ -48,7 +55,15 @@ button{position:relative;overflow:hidden}
 .bar{height:8px;border-radius:8px;background:#ffffff1a;margin:8px 0;overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--c),var(--ok));border-radius:8px;transition:width .9s cubic-bezier(.2,.8,.2,1)}
 .card{transition:transform .2s}.card:hover{transform:translateY(-2px)}.tip{border-left:3px solid var(--c)}
 @media(prefers-reduced-motion:reduce){#dash>*,.orb,.lg,#cd,#oe,#arm::after,.on .dot{animation:none!important}}
-</style></head><body><i class="orb o1"></i><i class="orb o2"></i><main>
+
+/* v3 performance: no blur, no fixed backgrounds, no infinite box-shadow animations */
+.orb{display:none!important}
+body{background:#0A0F19 radial-gradient(circle at 12% 0,#0f3a5c 0,transparent 45%)!important;background-attachment:scroll!important}
+.card{box-shadow:none!important;background:#131b2b!important}
+#sos,.lg,#arm::after,.on .dot,#oe{animation:none!important}
+#ob{background:#0A0F19!important}
+#dash>*{animation:none!important}
+</style></head><body><main>
 <section id="form" hidden><img class="lg" src="icon-192.png" alt="AEGIS"><h1 id="ft">AEGIS मध्ये नोंदणी करा</h1><p>माहिती फक्त तुमच्या फोनमध्ये साठवली जाते.</p>
 <label>पूर्ण नाव</label><input id="n"><label>तुमचा मोबाईल नंबर</label><input id="p" type="tel" maxlength="10" inputmode="numeric">
 <label>इमर्जन्सी संपर्क १</label><input id="c1" type="tel" maxlength="10" inputmode="numeric">
@@ -112,7 +127,7 @@ function alarm(x){if(busy)return;busy=1;why=x?1:0;let t=S.sec;document.querySele
 function stopAl(){clearInterval(cT);siren(0);$('al').hidden=1;busy=0}
 $('safe').onclick=()=>{stopAl();log('सुरक्षित असल्याचे सांगितले')};
 $('test').onclick=()=>{A().resume();alarm()};
-if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));
+if('serviceWorker' in navigator){if(N){navigator.serviceWorker.getRegistrations().then(r=>r.forEach(x=>x.unregister())).catch(()=>{})}else if(location.protocol.startsWith('http')){addEventListener('load',()=>navigator.serviceWorker.register('sw.js'))}}
 let why=0,hT=null,fT=null,rT=null,tt=null,hid=0,dp=null;const sf=$('sf'),sb=$('sos');
 function hs(){sf.style.transition='width 2s linear';sf.style.width='100%';hT=setTimeout(()=>{hr();log('SOS 108');dial('108')},2000)}
 function hr(){clearTimeout(hT);sf.style.transition='none';sf.style.width='0'}
@@ -149,5 +164,5 @@ $('en').innerHTML=EN.map(([n,x])=>`<a class="h" style="display:flex;justify-cont
 $('lal').onclick=()=>{siren(1);$('lo').hidden=0;log('Loud alarm')};$('lo2').onclick=()=>{siren(0);$('lo').hidden=1};
 function mcard(){if(!U)return;$('mcn').textContent=U.name;$('mcb').textContent=[U.bg&&'रक्तगट: '+U.bg,U.md].filter(Boolean).join(' · ');$('mcl').innerHTML=nums().map(n=>`<a class="cl" href="tel:${n}">📞 ${n}</a>`).join('');$('mcv').hidden=0}
 $('mc').onclick=$('lkm').onclick=mcard;$('mcx').onclick=()=>$('mcv').hidden=1;
-fill();U?home():show('form');lockchk();
+fill();U?home():show('form');lockchk();window.__ok=1;
 </script></body></html>
