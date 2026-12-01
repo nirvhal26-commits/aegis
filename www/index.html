@@ -102,7 +102,11 @@ function siren(on){clearInterval(sT);if(o){try{o.stop()}catch{}o=null}if(!on){na
  A().resume();o=ac.createOscillator();o.type='square';const v=ac.createGain();v.gain.value=.6;o.connect(v);v.connect(ac.destination);o.start();let f=0;
  sT=setInterval(()=>{o.frequency.value=f++%2?600:1000;navigator.vibrate&&navigator.vibrate(300)},400)}
 const loc=()=>new Promise(r=>navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>r('https://maps.google.com/?q='+p.coords.latitude+','+p.coords.longitude),()=>r(''),{timeout:8000,enableHighAccuracy:true}):r(''));
-const N=window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()?Capacitor.registerPlugin('AegisNative'):null;
+const N=(()=>{try{const C=window.Capacitor;if(!C||!C.isNativePlatform||!C.isNativePlatform())return null;
+ if(typeof C.registerPlugin=='function')return C.registerPlugin('AegisNative');
+ if(C.Plugins&&C.Plugins.AegisNative)return C.Plugins.AegisNative;
+ if(typeof C.nativePromise=='function'){const f=m=>o=>C.nativePromise('AegisNative',m,o||{});return{call:f('call'),sms:f('sms'),requestPermissions:f('requestPermissions'),checkPermissions:f('checkPermissions')}}
+ }catch(e){}return null})();
 function tz(x){const d=document.createElement('div');d.textContent=x;d.style.cssText='position:fixed;bottom:24px;left:16px;right:16px;background:#2ecc71;color:#042;padding:14px;border-radius:12px;text-align:center;z-index:99;font-weight:700;animation:up .4s both';document.body.appendChild(d);setTimeout(()=>d.remove(),3500)}
 async function dial(n){if(n=='108'&&S.demo){log('सराव: 108 call');return tz('सराव मोड: 108 ला call गेला नाही')}if(N){try{await N.call({number:n});return}catch{}}location.href='tel:'+n}
 const nums=()=>[U.c1,U.c2].filter(Boolean);
