@@ -76,11 +76,12 @@ body{background:#0A0F19 radial-gradient(circle at 12% 0,#0f3a5c 0,transparent 45
 <button id="arm">Fall detection सुरू करा</button><p style="margin-top:8px">सुरू असताना स्क्रीन चालू आणि अॅप उघडे ठेवा.</p></div>
 <button id="sos"><i id="sf"></i>SOS · 108<br><small style="font-size:12px;font-weight:400">२ सेकंद दाबून ठेवा</small></button>
 <div class="row"><button class="g" id="sms">📩 SMS + Location</button><button class="w" id="wa">💬 WhatsApp</button></div>
+<button class="g" id="ok2">✅ मी सुरक्षित आहे (कुटुंबाला कळवा)</button>
 <div class="row"><button class="g" id="k1">📞 संपर्क १ ला call</button><button class="g" id="test">🧪 Test fall</button></div><div class="row"><button class="g" id="fk">📱 Fake call</button><button class="g" id="tm">Safety timer</button></div><div class="row"><button class="g" id="mc">🩺 मेडिकल कार्ड</button><button class="g" id="lal">🔊 Loud alarm</button></div><button class="g" id="ins" hidden>होम स्क्रीनवर install करा</button>
 <h2>☎️ आणीबाणी क्रमांक</h2><div class="card" id="en"></div><h2>🕘 अलर्ट इतिहास</h2><div class="card" id="hist"></div>
-<div class="row"><button class="g" id="edit">👤 प्रोफाइल</button><button class="g" id="out">Logout</button></div><div class="row"><button class="g" id="shr">🔗 App share करा</button><button class="g" id="hlp">मदत / Privacy</button></div><p style="text-align:center;margin-top:16px;font-size:12px">AEGIS v1.2 · काळजी घ्या, सुरक्षित रहा 💙</p></section>
+<div class="row"><button class="g" id="edit">👤 प्रोफाइल</button><button class="g" id="out">Logout</button></div><div class="row"><button class="g" id="shr">🔗 App share करा</button><button class="g" id="hlp">मदत / Privacy</button></div><p style="text-align:center;margin-top:16px;font-size:12px">AEGIS v1.3 · काळजी घ्या, सुरक्षित रहा 💙</p></section>
 <div id="ob" hidden><div style="font-size:64px" id="oe"></div><h1 id="ot"></h1><p id="op" style="max-width:340px;margin:10px 0 18px"></p><button class="g" id="ob2" hidden>परवानगी द्या</button><button id="on">पुढे</button></div><div id="lk" hidden><h1>AEGIS लॉक</h1><p>PIN टाका</p><input id="lp" type="password" inputmode="numeric" maxlength="4" style="max-width:200px;text-align:center;margin-top:14px"><p id="le" style="color:#ff6b6b"></p><button class="g" id="lkm" style="max-width:260px">आणीबाणी माहिती (PIN शिवाय)</button></div><div id="fc" hidden><div><h1 id="fn"></h1><p>incoming call…</p></div><div class="row" style="width:100%;max-width:320px"><button id="fd" style="background:var(--r);color:#fff">नकार</button><button id="fa" style="background:var(--ok);color:#042">उचला</button></div></div><div id="lo" hidden><button id="lo2">थांबवा</button></div><div id="mcv" hidden><h1 id="mcn"></h1><p id="mcb" style="font-size:20px;color:#fff;margin:8px 0 16px"></p><div id="mcl"></div><button class="g" id="mcx">बंद करा</button></div><div id="al" hidden><h1>पडल्याचे आढळले!</h1><div id="cd">30</div><p style="color:#fff">ठीक असाल तर खालील बटण दाबा, नाहीतर संपर्कांना मदतीचा संदेश जाईल.</p>
-<button id="safe">मी सुरक्षित आहे</button><button id="c108">108 ला call करा</button></div></main>
+<button id="safe">मी सुरक्षित आहे</button><button id="ext" hidden>+१५ मिनिटे वाढवा (मी ठीक आहे)</button><button id="c108">108 ला call करा</button></div></main>
 <script>
 const $=i=>document.getElementById(i),LS=localStorage,g=(k,d)=>{try{return JSON.parse(LS.getItem(k))??d}catch{return d}},s=(k,v)=>LS.setItem(k,JSON.stringify(v));
 let U=g('u',null),S=g('s',{sec:10,th:25}),H=g('h',[]),armed=0,busy=0,wl=null,ac=null,o=null,sT=null,cT=null,free=0,chk=0,mv=0;
@@ -101,7 +102,13 @@ const A=()=>ac=ac||new (window.AudioContext||window.webkitAudioContext)();
 function siren(on){clearInterval(sT);if(o){try{o.stop()}catch{}o=null}if(!on){navigator.vibrate&&navigator.vibrate(0);return}
  A().resume();o=ac.createOscillator();o.type='square';const v=ac.createGain();v.gain.value=.6;o.connect(v);v.connect(ac.destination);o.start();let f=0;
  sT=setInterval(()=>{o.frequency.value=f++%2?600:1000;navigator.vibrate&&navigator.vibrate(300)},400)}
-const loc=()=>new Promise(r=>navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>r('https://maps.google.com/?q='+p.coords.latitude+','+p.coords.longitude),()=>r(''),{timeout:8000,enableHighAccuracy:true}):r(''));
+let LL=g('ll',null),wid=null;
+const mk=(a,o)=>'https://maps.google.com/?q='+a+','+o;
+const hm=t=>new Date(t||Date.now()).toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});
+function svp(p){LL={a:+p.coords.latitude.toFixed(5),o:+p.coords.longitude.toFixed(5),t:Date.now()};s('ll',LL)}
+const loc=()=>new Promise(r=>{const fb=()=>r(LL?mk(LL.a,LL.o)+' (शेवटचे ज्ञात Location, '+hm(LL.t)+')':'');navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>{svp(p);r(mk(p.coords.latitude,p.coords.longitude))},fb,{timeout:8000,enableHighAccuracy:true}):fb()});
+function trackOn(){if(wid==null&&navigator.geolocation)wid=navigator.geolocation.watchPosition(svp,()=>{},{enableHighAccuracy:false,maximumAge:120000,timeout:30000})}
+function trackChk(){if(!armed&&!tt&&wid!=null){navigator.geolocation.clearWatch(wid);wid=null}}
 const N=(()=>{try{const C=window.Capacitor;if(!C||!C.isNativePlatform||!C.isNativePlatform())return null;
  if(typeof C.registerPlugin=='function')return C.registerPlugin('AegisNative');
  if(C.Plugins&&C.Plugins.AegisNative)return C.Plugins.AegisNative;
@@ -110,24 +117,26 @@ const N=(()=>{try{const C=window.Capacitor;if(!C||!C.isNativePlatform||!C.isNati
 function tz(x){const d=document.createElement('div');d.textContent=x;d.style.cssText='position:fixed;bottom:24px;left:16px;right:16px;background:#2ecc71;color:#042;padding:14px;border-radius:12px;text-align:center;z-index:99;font-weight:700;animation:up .4s both';document.body.appendChild(d);setTimeout(()=>d.remove(),3500)}
 async function dial(n){if(n=='108'&&S.demo){log('सराव: 108 call');return tz('सराव मोड: 108 ला call गेला नाही')}if(N){try{await N.call({number:n});return}catch{}}location.href='tel:'+n}
 const nums=()=>[U.c1,U.c2].filter(Boolean);
-async function msg(auto){const l=await loc();return '🚨 '+U.name+' ला मदतीची गरज आहे'+(auto?(why?' (Safety timer संपला, प्रतिसाद नाही)':' (पडल्याचे आढळले)'):'')+'! '+(U.bg?'रक्तगट: '+U.bg+'. ':'')+(U.md?U.md+'. ':'')+(l?'Location: '+l:'Location मिळाले नाही.')}
-async function help(auto,x){log(auto?'Alert SMS':'SMS पाठवला');const b=x||await msg(auto);if(N){try{await N.sms({numbers:nums(),body:b});return tz('SMS पाठवला ✓')}catch{}}location.href='sms:'+nums().join(',')+'?body='+encodeURIComponent(b)}
+async function bt(){try{const q=await navigator.getBattery();return ' 🔋 बॅटरी '+Math.round(q.level*100)+'%'+(q.charging?' (चार्जिंग)':'')}catch{return ''}}
+async function msg(auto){const l=await loc();return '🚨 '+U.name+' ला मदतीची गरज आहे'+(auto?(why?' (Safety timer संपला, प्रतिसाद नाही'+(TD?', जागा: '+TD:'')+')':' (पडल्याचे आढळले)'):'')+'! वेळ '+hm()+'. '+(U.bg?'रक्तगट: '+U.bg+'. ':'')+(U.md?U.md+'. ':'')+(l?'Location: '+l:'Location मिळाले नाही.')}
+async function help(auto,x){log(auto?'Alert SMS':'SMS पाठवला');const b0=x||await msg(auto),b=b0.includes('🔋')?b0:b0+await bt();if(N){try{await N.sms({numbers:nums(),body:b});return tz('SMS पाठवला ✓')}catch{}}location.href='sms:'+nums().join(',')+'?body='+encodeURIComponent(b)}
 $('sms').onclick=()=>help(0);
+$('ok2').onclick=()=>help(0,'✅ '+U.name+' सुरक्षित आहेत. वेळ '+hm()+'.');
 $('wa').onclick=async()=>{log('WhatsApp');open('https://wa.me/91'+U.c1+'?text='+encodeURIComponent(await msg(0)),'_blank')};
 $('c108').onclick=()=>{stopAl();dial('108')};
 $('k1').onclick=()=>location.href='tel:'+U.c1;
 async function arm(){if(typeof DeviceMotionEvent=='undefined')return alert('हा फोन motion sensor ला support करत नाही.');
  if(DeviceMotionEvent.requestPermission&&await DeviceMotionEvent.requestPermission()!='granted')return;
- A().resume();addEventListener('devicemotion',mot);gotMot=0;setTimeout(()=>{if(armed&&!gotMot){alert('Sensor चा डेटा मिळत नाही. फोन/Browser सेटिंग्जमध्ये Motion sensors allow करा.');disarm()}},3000);armed=1;try{wl=await navigator.wakeLock.request('screen')}catch{}upd()}
-function disarm(){removeEventListener('devicemotion',mot);armed=0;try{wl&&wl.release()}catch{}wl=null;upd()}
+ A().resume();addEventListener('devicemotion',mot);gotMot=0;setTimeout(()=>{if(armed&&!gotMot){alert('Sensor चा डेटा मिळत नाही. फोन/Browser सेटिंग्जमध्ये Motion sensors allow करा.');disarm()}},3000);armed=1;trackOn();try{wl=await navigator.wakeLock.request('screen')}catch{}upd()}
+function disarm(){removeEventListener('devicemotion',mot);armed=0;try{wl&&wl.release()}catch{}wl=null;trackChk();upd()}
 $('arm').onclick=()=>armed?disarm():arm();
 document.addEventListener('visibilitychange',async()=>{if(armed&&!document.hidden){try{wl=await navigator.wakeLock.request('screen')}catch{}}});
 var gotMot=0;var sn=0;function mot(e){gotMot=1;if(busy)return;const a=e.accelerationIncludingGravity;if(!a)return;const m=Math.hypot(a.x||0,a.y||0,a.z||0),n=Date.now();
  if(chk){sn++;if(Math.abs(m-9.81)>2.5)mv++;return}
  if(m<3)free=n;
  if((m>S.th&&n-free<1000)||m>S.th*1.8){chk=1;mv=0;sn=0;setTimeout(()=>{chk=0;if(sn<5||mv/sn<.2)alarm()},3000)}}
-function alarm(x){if(busy)return;busy=1;why=x?1:0;let t=S.sec;document.querySelector('#al h1').textContent=x?'Safety timer संपला!':'पडल्याचे आढळले!';$('cd').textContent=t;$('al').hidden=0;siren(1);log(x?'Safety timer':'Fall detected');
- cT=setInterval(()=>{$('cd').textContent=--t;if(t<=0){stopAl();help(1).then(()=>{if(N)dial('108')})}},1000)}
+function alarm(x){if(busy)return;busy=1;why=x?1:0;let t=S.sec;document.querySelector('#al h1').textContent=x?'Safety timer संपला!':'पडल्याचे आढळले!';$('cd').textContent=t;$('ext').hidden=!x;$('al').hidden=0;siren(1);log(x?'Safety timer':'Fall detected');
+ cT=setInterval(()=>{$('cd').textContent=--t;if(t<=0){stopAl();bys();help(1).then(()=>{if(N)dial('108')})}},1000)}
 function stopAl(){clearInterval(cT);siren(0);$('al').hidden=1;busy=0}
 $('safe').onclick=()=>{stopAl();log('सुरक्षित असल्याचे सांगितले')};
 $('test').onclick=()=>{A().resume();alarm()};
@@ -142,11 +151,17 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)hid=Date.no
 function ring(on){clearInterval(rT);if(!on){navigator.vibrate&&navigator.vibrate(0);return}const b=()=>{navigator.vibrate&&navigator.vibrate([600,400]);try{A().resume();const q=ac.createOscillator(),v=ac.createGain();v.gain.value=.3;q.frequency.value=440;q.connect(v);v.connect(ac.destination);q.start();q.stop(ac.currentTime+.5)}catch{}};b();rT=setInterval(b,1500)}
 $('fk').onclick=()=>{A().resume();const nm=prompt('Fake call कोणाच्या नावाने येईल? (५ सेकंदांनी)','आई');if(nm===null)return;fT=setTimeout(()=>{$('fn').textContent=nm||'आई';$('fc').hidden=0;ring(1)},5000)};
 $('fd').onclick=$('fa').onclick=()=>{ring(0);$('fc').hidden=1};
+let tEnd=g('te',null),TD=g('td','');
 function tmu(){$('tm').textContent=tt?'Safety timer रद्द करा':'Safety timer'}
-$('tm').onclick=()=>{if(tt){clearTimeout(tt);tt=null;log('Timer रद्द');return tmu()}const m=+prompt('किती मिनिटांत सुरक्षित पोहोचाल/परत याल?','30');if(!m||m<1)return;A().resume();navigator.wakeLock&&navigator.wakeLock.request('screen').then(w=>wl=w).catch(()=>{});tt=setTimeout(()=>{tt=null;tmu();alarm(1)},m*60000);log('Timer '+m+' मिनिटे');tmu()};
+function tStart(end){clearTimeout(tt);tEnd=end;s('te',end);s('td',TD);navigator.wakeLock&&navigator.wakeLock.request('screen').then(w=>wl=w).catch(()=>{});trackOn();tt=setTimeout(tFire,Math.max(0,end-Date.now()));tmu()}
+function tClear(){clearTimeout(tt);tt=null;tEnd=null;LS.removeItem('te');LS.removeItem('td');tmu();trackChk()}
+function tFire(){tt=null;tmu();LS.removeItem('te');LS.removeItem('td');alarm(1)}
+$('tm').onclick=async()=>{if(tt){if(confirm('सुरक्षित पोहोचलात का? संपर्कांना "सुरक्षित पोहोचलो" असा SMS पाठवायचा?'))help(0,'✅ '+U.name+' सुरक्षित पोहोचले/परत आले आहेत. वेळ '+hm()+'.');tClear();log('Timer रद्द');return}
+ const m=+prompt('किती मिनिटांत सुरक्षित पोहोचाल/परत याल?','30');if(!m||m<1)return;TD=(prompt('कुठे जात आहात? (ऐच्छिक)','')||'').trim();A().resume();const end=Date.now()+m*60000;tStart(end);log('Timer '+m+' मिनिटे');
+ if(confirm('निघतानाच संपर्कांना कळवायचे? (नेटवर्क नसलेल्या भागात जात असाल तर जरूर कळवा)'))help(0,'🧭 '+U.name+' '+(TD?TD+' ला ':'')+'निघाले आहेत. '+hm(end)+' पर्यंत सुरक्षित पोहोचल्याचा/परत आल्याचा संदेश नाही आला, तर कृपया फोन करा आणि शोध घ्या. आताचे Location: '+(await loc()))};
 navigator.getBattery&&navigator.getBattery().then(b=>{let w=0;b.onlevelchange=()=>{const pc=Math.round(b.level*100);if(S.lb!==0&&U&&!b.charging&&b.level<=.15&&!w){w=1;log('Battery '+pc+'%');if(confirm('Battery '+pc+'% उरली आहे. संपर्कांना कळवायचे?'))help(0,'🔋 '+U.name+' चा फोन '+pc+'% वर आहे, लवकरच बंद होऊ शकतो.')}if(b.level>.2)w=0}});
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;$('ins').hidden=0});$('ins').onclick=async()=>{dp.prompt();await dp.userChoice;$('ins').hidden=1};
-const OB=[['🛡️','AEGIS मध्ये स्वागत','पडल्यावर आपोआप अलर्ट, एका दाबात SOS आणि तुमच्या माणसांना location सह संदेश.'],['📍','परवानग्या','अचूक मदतीसाठी motion sensor आणि location ची परवानगी द्या.'],['⚠️','महत्त्वाची सूचना','AEGIS हे सहाय्यक साधन आहे, 108 / पोलिस सेवेची जागा घेत नाही. Fall detection अॅप उघडे आणि स्क्रीन चालू असतानाच चालते. SMS पाठवण्यासाठी तुम्हाला Send दाबावे लागते.']];let oi=0;
+const OB=[['🛡️','AEGIS मध्ये स्वागत','पडल्यावर आपोआप अलर्ट, एका दाबात SOS आणि तुमच्या माणसांना location सह संदेश.'],['📍','परवानग्या','अचूक मदतीसाठी motion sensor आणि location ची परवानगी द्या.'],['⚠️','महत्त्वाची सूचना','AEGIS हे सहाय्यक साधन आहे, 108 / पोलिस सेवेची जागा घेत नाही. Fall detection अॅप उघडे आणि स्क्रीन चालू असतानाच चालते. SMS पाठवण्यासाठी तुम्हाला Send दाबावे लागते. नेटवर्क नसलेल्या भागात जाण्यापूर्वी Safety timer लावा आणि निघतानाच संपर्कांना कळवा.']];let oi=0;
 function obs(){const x=OB[oi];$('oe').textContent=x[0];$('ot').textContent=x[1];$('op').textContent=x[2];$('ob2').hidden=oi!=1;$('on').textContent=oi==2?'समजले, सुरू करा':'पुढे'}
 $('on').onclick=()=>{if(oi==2){s('ob',1);$('ob').hidden=1;return}oi++;obs()};
 $('ob2').onclick=async()=>{try{N&&await N.requestPermissions()}catch{}try{DeviceMotionEvent.requestPermission&&await DeviceMotionEvent.requestPermission()}catch{}navigator.geolocation&&navigator.geolocation.getCurrentPosition(()=>{},()=>{});$('ob2').textContent='✓ झाले'};
@@ -157,7 +172,7 @@ const gr=()=>{const h=new Date().getHours();return h<5?'🌙 शुभ रात
 if(![10,15,45,60].includes(S.sec)){S.sec=10;s('s',S)}
 function sc(){if(!U)return;const it=[[U.c1,'संपर्क १'],[U.c2,'संपर्क २'],[U.bg,'रक्तगट'],[U.md,'वैद्यकीय माहिती'],[S.pin,'PIN'],[armed,'Fall detection सुरू करा']],d=it.filter(x=>x[0]).length,m=it.filter(x=>!x[0]).map(x=>x[1]).join(' · ');
 $('sc').innerHTML=`<b>🛡️ सुरक्षा तयारी ${d}/6</b><div class="bar"><i></i></div><p>${m?'बाकी: '+m:'सगळं तयार आहे! 🎉'}</p>`;requestAnimationFrame(()=>requestAnimationFrame(()=>{const i=$('sc').querySelector('i');if(i)i.style.width=d/6*100+'%'}))}
-const TIPS=['Fall detection सुरू असताना अॅप उघडे आणि स्क्रीन चालू ठेवा.','फोन नेहमी चार्ज ठेवा. बॅटरी २०% च्या खाली गेली तर लगेच चार्ज करा.','महिन्यातून एकदा Test fall करून सगळं नीट चालतंय का बघा.','मेडिकल कार्डमध्ये अॅलर्जी आणि औषधे नक्की भरा.','तुमच्या संपर्कांना सांगा की त्यांना AEGIS चा अलर्ट SMS येऊ शकतो.','सराव मोड चालू असताना 108 ला खरा call जात नाही. रोजच्या वापरासाठी तो बंद ठेवा.'];
+const TIPS=['Fall detection सुरू असताना अॅप उघडे आणि स्क्रीन चालू ठेवा.','फोन नेहमी चार्ज ठेवा. बॅटरी २०% च्या खाली गेली तर लगेच चार्ज करा.','महिन्यातून एकदा Test fall करून सगळं नीट चालतंय का बघा.','मेडिकल कार्डमध्ये अॅलर्जी आणि औषधे नक्की भरा.','तुमच्या संपर्कांना सांगा की त्यांना AEGIS चा अलर्ट SMS येऊ शकतो.','सराव मोड चालू असताना 108 ला खरा call जात नाही. रोजच्या वापरासाठी तो बंद ठेवा.','नेटवर्क नसलेल्या भागात (घाट, जंगल, किनारा) जाण्यापूर्वी Safety timer लावा आणि निघतानाच संपर्कांना कळवा.'];
 $('tip').innerHTML='<b>💡 आजची टिप</b><p style="margin-top:6px">'+TIPS[Math.floor(Date.now()/864e5)%TIPS.length]+'</p>';
 function setAc(c){document.documentElement.style.setProperty('--c',c);s('ac',c)}
 ['#00e5ff','#2ecc71','#b388ff','#ffb74d'].forEach(c=>{const b=document.createElement('button');b.style.background=c;b.setAttribute('aria-label','रंग निवडा');b.onclick=()=>setAc(c);$('sw').appendChild(b)});
@@ -167,6 +182,8 @@ const EN=[['112','सर्व आणीबाणी'],['100','पोलिस']
 $('en').innerHTML=EN.map(([n,x])=>`<a class="h" style="display:flex;justify-content:space-between;color:var(--t);text-decoration:none" href="tel:${n}"><span>${x}</span><b style="color:var(--c)">${n}</b></a>`).join('');
 $('lal').onclick=()=>{siren(1);$('lo').hidden=0;log('Loud alarm')};$('lo2').onclick=()=>{siren(0);$('lo').hidden=1};
 function mcard(){if(!U)return;$('mcn').textContent=U.name;$('mcb').textContent=[U.bg&&'रक्तगट: '+U.bg,U.md].filter(Boolean).join(' · ');$('mcl').innerHTML=nums().map(n=>`<a class="cl" href="tel:${n}">📞 ${n}</a>`).join('');$('mcv').hidden=0}
-$('mc').onclick=$('lkm').onclick=mcard;$('mcx').onclick=()=>$('mcv').hidden=1;
-fill();U?home():show('form');lockchk();window.__ok=1;
+$('mc').onclick=$('lkm').onclick=mcard;$('mcx').onclick=()=>{$('mcv').hidden=1;siren(0)};
+function bys(){if(!U)return;mcard();$('mcn').textContent='🚨 मदत करा: '+U.name;$('mcl').insertAdjacentHTML('afterbegin','<a class="cl" style="background:var(--r);color:#fff" href="tel:112">🚨 112 ला call करा</a>');siren(1)}
+$('ext').onclick=()=>{stopAl();tStart(Date.now()+9e5);help(0,'⏱ '+U.name+' ने Safety timer १५ मिनिटांनी वाढवला आहे. नवीन वेळ '+hm(Date.now()+9e5)+'. ते ठीक आहेत.');log('Timer +15 मिनिटे')};
+fill();U?home():show('form');lockchk();if(tEnd&&U)tStart(tEnd);window.__ok=1;
 </script></body></html>
